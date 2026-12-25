@@ -1,498 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- Send visitors to their language automatically. Static hosting can't read
-       Accept-Language, so we detect it client-side. Runs before render; a manual
-       choice (stored on language switch) is always respected. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Envía a cada visitante a su idioma. El idioma elegido a mano se respeta siempre. -->
   <script>
   (function () {
     try {
-      if (localStorage.getItem('hsklan_lang')) return; // user already chose a language
+      if (localStorage.getItem('hsklan_lang')) return;
       var supported = { es:1, fr:1, de:1, it:1, ja:1, ca:1, cs:1, pt:1 };
       var langs = navigator.languages || [navigator.language || ''];
       for (var i = 0; i < langs.length; i++) {
         var code = String(langs[i] || '').toLowerCase().split('-')[0];
-        if (code === 'en') return;                 // English → stay on this page
-        if (supported[code]) { location.replace('/' + code + '/'); return; }
+        if (code === 'en') return;
+        if (supported[code]) { location.replace('/' + code + '/' + location.hash); return; }
       }
     } catch (e) {}
   })();
   </script>
+  <title>HSK 1 Lan: app to learn Chinese from scratch</title>
+  <meta name="description" content="Learn Mandarin Chinese from scratch: grammar in 37 short lessons, HSK 1 vocabulary, radicals, tones and conversations. Start for free, with no account and no ads.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#F3A48C">
+  <link rel="canonical" href="https://www.hsklan.com/">
+  <link rel="alternate" hreflang="en" href="https://www.hsklan.com/">
+  <link rel="alternate" hreflang="es" href="https://www.hsklan.com/es/">
+  <link rel="alternate" hreflang="fr" href="https://www.hsklan.com/fr/">
+  <link rel="alternate" hreflang="de" href="https://www.hsklan.com/de/">
+  <link rel="alternate" hreflang="it" href="https://www.hsklan.com/it/">
+  <link rel="alternate" hreflang="ja" href="https://www.hsklan.com/ja/">
+  <link rel="alternate" hreflang="ca" href="https://www.hsklan.com/ca/">
+  <link rel="alternate" hreflang="cs" href="https://www.hsklan.com/cs/">
+  <link rel="alternate" hreflang="pt" href="https://www.hsklan.com/pt/">
+  <link rel="alternate" hreflang="x-default" href="https://www.hsklan.com/">
 
-  <!-- Primary Meta Tags -->
-  <title>HSK 1 Lan: Master HSK1 Chinese | Radicals, Vocabulary & Phrases</title>
-  <meta name="title" content="HSK 1 Lan: Master HSK1 Chinese | Radicals, Vocabulary & Phrases" />
-  <meta name="description" content="Ace the HSK1 Chinese exam with HSK 1 Lan: 90 radicals, 150 HSK1 words and 150 practice phrases. Download free; unlock everything for $4.99 once or $2.99/month." />
-  <meta name="keywords" content="HSK1, learn Chinese, Chinese radicals, HSK1 vocabulary, pinyin, Mandarin app, Chinese for beginners, HSK exam, learn mandarin, hsk1 lan" />
-  <meta name="author" content="HSK 1 Lan" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="theme-color" content="#E8836B" />
-  <link rel="canonical" href="https://www.hsklan.com/" />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HSK 1 Lan">
+  <meta property="og:url" content="https://www.hsklan.com/">
+  <meta property="og:title" content="HSK 1 Lan: app to learn Chinese from scratch">
+  <meta property="og:description" content="Learn Mandarin Chinese from scratch: grammar in 37 short lessons, HSK 1 vocabulary, radicals, tones and conversations. Start for free, with no account and no ads.">
+  <meta property="og:image" content="https://www.hsklan.com/assets/og/en.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Learn Chinese from scratch, step by step">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ca_ES">
+  <meta property="og:locale:alternate" content="cs_CZ">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <!-- hreflang alternates -->
-  <link rel="alternate" hreflang="en" href="https://www.hsklan.com/" />
-  <link rel="alternate" hreflang="es" href="https://www.hsklan.com/es/" />
-  <link rel="alternate" hreflang="fr" href="https://www.hsklan.com/fr/" />
-  <link rel="alternate" hreflang="de" href="https://www.hsklan.com/de/" />
-  <link rel="alternate" hreflang="it" href="https://www.hsklan.com/it/" />
-  <link rel="alternate" hreflang="ja" href="https://www.hsklan.com/ja/" />
-  <link rel="alternate" hreflang="ca" href="https://www.hsklan.com/ca/" />
-  <link rel="alternate" hreflang="cs" href="https://www.hsklan.com/cs/" />
-  <link rel="alternate" hreflang="pt" href="https://www.hsklan.com/pt/" />
-  <link rel="alternate" hreflang="x-default" href="https://www.hsklan.com/" />
-
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://www.hsklan.com/" />
-  <meta property="og:title" content="HSK 1 Lan: Master HSK1 Chinese the cozy way" />
-  <meta property="og:description" content="Download free and learn 90 radicals, all 150 HSK1 words and 150 practice phrases. Unlock everything for $4.99 once or $2.99/month." />
-  <meta property="og:image" content="https://www.hsklan.com/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:alt" content="HSK 1 Lan: app to master HSK1 Chinese" />
-  <meta property="og:locale" content="en_US" />
-  <meta property="og:locale:alternate" content="es_ES" />
-  <meta property="og:locale:alternate" content="fr_FR" />
-  <meta property="og:locale:alternate" content="de_DE" />
-  <meta property="og:locale:alternate" content="it_IT" />
-  <meta property="og:locale:alternate" content="ja_JP" />
-  <meta property="og:locale:alternate" content="ca_ES" />
-  <meta property="og:locale:alternate" content="cs_CZ" />
-  <meta property="og:locale:alternate" content="pt_BR" />
-  <meta property="og:site_name" content="HSK 1 Lan" />
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://www.hsklan.com/" />
-  <meta name="twitter:title" content="HSK 1 Lan: Master HSK1 Chinese the cozy way" />
-  <meta name="twitter:description" content="Download free and learn 90 radicals, all 150 HSK1 words and 150 practice phrases. Unlock everything for $4.99 once or $2.99/month." />
-  <meta name="twitter:image" content="https://www.hsklan.com/og-image.png" />
-  <meta name="twitter:image:alt" content="HSK 1 Lan: app to master HSK1 Chinese" />
-
-  <!-- Favicon: line-art orchid (兰花), the brand mark -->
-  <link rel="icon" type="image/png" sizes="any" href="/favicon.png" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-
-  <!-- Fonts (match the app: Nunito UI + Noto Sans SC for hanzi) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-  <!-- Styles -->
-  <link rel="stylesheet" href="assets/styles.css" />
-
-  <!-- Structured data: SoftwareApplication -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "HSK 1 Lan",
-    "operatingSystem": "iOS, Android",
-    "applicationCategory": "EducationalApplication",
-    "description": "Cozy app to prepare for the HSK1 Chinese exam: 90 radicals with origin and mnemonics, full HSK1 vocabulary (150 words) with pinyin, 150 practice phrases, tone-coloured pinyin, audio and smart answer checking. Download free and learn a limited selection of radicals, words and phrases; unlock everything with a one-time purchase or a monthly subscription.",
-    "inLanguage": ["ar", "ca", "de", "en", "es", "fr", "it", "ja", "ko", "pt", "vi"],
-    "offers": [
-      { "@type": "Offer", "price": "0", "priceCurrency": "USD", "category": "Free version", "description": "Free download with a limited selection of radicals, HSK1 words and practice phrases" },
-      { "@type": "Offer", "price": "4.99", "priceCurrency": "USD", "category": "Lifetime access", "description": "One-time purchase, unlocks the full app forever" },
-      { "@type": "Offer", "price": "2.99", "priceCurrency": "USD", "category": "Monthly subscription", "description": "Monthly subscription, unlocks the full app, cancel anytime" }
-    ],
-    "author": { "@type": "Organization", "name": "HSK 1 Lan" }
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "HSK 1 Lan",
-    "url": "https://www.hsklan.com/",
-    "logo": "https://www.hsklan.com/favicon.png",
-    "email": "hsklaninfo@gmail.com"
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      { "@type": "Question", "name": "Is the app really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. HSK 1 Lan is free, with a limited selection of radicals, words and phrases so you can try it. To access all the content (all 90 radicals, the 150 HSK1 words and the 150 phrases), you can choose between a one-time $4.99 purchase or a $2.99/month subscription, right from the app." } },
-      { "@type": "Question", "name": "What level do I need to start?", "acceptedAnswer": { "@type": "Answer", "text": "None at all. HSK 1 Lan is designed for absolute beginners. We start from the very first radicals and characters and guide you all the way to the HSK1, the first official Chinese exam (汉语水平考试)." } },
-      { "@type": "Question", "name": "Does the app include audio?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every word and phrase includes audio pronunciation with adjustable speed, so you can train your listening right alongside reading and writing." } },
-      { "@type": "Question", "name": "How are answers checked?", "acceptedAnswer": { "@type": "Answer", "text": "With smart checking: it accepts synonyms, word order and small typos, and an AI judges your answer by its meaning, not by exact spelling. So if you got the idea right, it counts as correct." } },
-      { "@type": "Question", "name": "Can I cancel anytime?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The monthly plan can be cancelled at any moment from your app store account. And if you prefer not to have a subscription, a one-time $4.99 purchase gives you permanent access and the app is yours forever." } },
-      { "@type": "Question", "name": "In how many languages is the app available?", "acceptedAnswer": { "@type": "Answer", "text": "Eleven: Arabic, Catalan, German, English, Spanish, French, Italian, Japanese, Korean, Portuguese and Vietnamese. Learning from a language you already know makes everything clearer and faster." } }
-    ]
-  }
-  </script>
+  <link rel="icon" type="image/png" sizes="any" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/home.css?v=1">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "HSK 1 Lan", "operatingSystem": "iOS, Android", "applicationCategory": "EducationalApplication", "description": "Learn Mandarin Chinese from scratch: grammar in 37 short lessons, HSK 1 vocabulary, radicals, tones and conversations. Start for free, with no account and no ads.", "url": "https://www.hsklan.com/", "image": "https://www.hsklan.com/assets/og/en.jpg", "installUrl": ["https://apps.apple.com/app/id6787200061", "https://play.google.com/store/apps/details?id=com.hsklan.hsk1"], "inLanguage": ["ar", "ca", "de", "en", "es", "fr", "it", "ja", "ko", "pt", "ru", "vi"], "offers": [{"@type": "Offer", "price": "0", "priceCurrency": "USD", "category": "Free"}, {"@type": "Offer", "price": "14.99", "priceCurrency": "USD", "category": "Lifetime access"}, {"@type": "Offer", "price": "5.99", "priceCurrency": "USD", "category": "Monthly subscription"}], "author": {"@type": "Organization", "name": "HSK 1 Lan"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "HSK 1 Lan", "url": "https://www.hsklan.com/", "logo": "https://www.hsklan.com/favicon.png", "email": "hsklaninfo@gmail.com", "sameAs": ["https://www.instagram.com/hsklanapp/", "https://www.tiktok.com/@hsklanapp", "https://www.youtube.com/@HSKLan1", "https://x.com/HSKLanApp"]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Do I need to know any Chinese?", "acceptedAnswer": {"@type": "Answer", "text": "No. You start with the tones and your first words, and each lesson builds on what you’ve already seen."}}, {"@type": "Question", "name": "Is it a subscription?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you want it to be. You can pay once and have the full app forever, or pay month by month and cancel whenever you like."}}, {"@type": "Question", "name": "What languages is it in?", "acceptedAnswer": {"@type": "Answer", "text": "Twelve: English, Spanish, Catalan, French, German, Italian, Portuguese, Russian, Arabic, Japanese, Korean and Vietnamese."}}, {"@type": "Question", "name": "Do I need an internet connection?", "acceptedAnswer": {"@type": "Answer", "text": "No. The lessons and the audio work offline."}}]}</script>
 </head>
 <body>
-  <a class="skip-link" href="#home">Skip to content</a>
+<a class="salta" href="#features">Skip to content</a>
+<header class="cab"><div><a class="marca" href="#home" aria-label="HSK 1 Lan, home"><i class="flor"></i>HSK 1 Lan</a><nav aria-label="Main navigation"><a href="#features">What you’ll learn</a><a href="#pricing">Price</a><a href="#faq">Questions</a><a href="/hsk1-words/">Vocabulary</a></nav><div class="cd"><div class="idiomas"><button type="button" class="idi" aria-expanded="false" aria-controls="idiomas" aria-label="Choose language"><svg class="ic" viewBox="0 0 512 512" style="width:1.000em" aria-hidden="true"><path d="M352 256c0 22.2-1.2 43.6-3.3 64H163.3c-2.2-20.4-3.3-41.8-3.3-64s1.2-43.6 3.3-64H348.7c2.2 20.4 3.3 41.8 3.3 64zm28.8-64H503.9c5.3 20.5 8.1 41.9 8.1 64s-2.8 43.5-8.1 64H380.8c2.1-20.6 3.2-42 3.2-64s-1.1-43.4-3.2-64zm112.6-32H376.7c-10-63.9-29.8-117.4-55.3-151.6c78.3 20.7 142 77.5 171.9 151.6zm-149.1 0H167.7c6.1-36.4 15.5-68.6 27-94.7c10.5-23.6 22.2-40.7 33.5-51.5C239.4 3.2 248.7 0 256 0s16.6 3.2 27.8 13.8c11.3 10.8 23 27.9 33.5 51.5c11.6 26 20.9 58.2 27 94.7zm-209 0H18.6C48.6 85.9 112.2 29.1 190.6 8.4C165.1 42.6 145.3 96.1 135.3 160zM8.1 192H131.2c-2.1 20.6-3.2 42-3.2 64s1.1 43.4 3.2 64H8.1C2.8 299.5 0 278.1 0 256s2.8-43.5 8.1-64zM194.7 446.6c-11.6-26-20.9-58.2-27-94.6H344.3c-6.1 36.4-15.5 68.6-27 94.6c-10.5 23.6-22.2 40.7-33.5 51.5C272.6 508.8 263.3 512 256 512s-16.6-3.2-27.8-13.8c-11.3-10.8-23-27.9-33.5-51.5zM135.3 352c10 63.9 29.8 117.4 55.3 151.6C112.2 482.9 48.6 426.1 18.6 352H135.3zm358.1 0c-30 74.1-93.6 130.9-171.9 151.6c25.5-34.2 45.2-87.7 55.3-151.6H493.4z"/></svg> <span>EN</span></button><ul id="idiomas"><li><a href="/" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="/es/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li><li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/" hreflang="it" lang="it">Italiano</a></li><li><a href="/ja/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ca/" hreflang="ca" lang="ca">Català</a></li><li><a href="/cs/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/pt/" hreflang="pt" lang="pt">Português</a></li></ul></div><a class="btn" href="#download" data-tienda>Download</a></div></div></header><main class="camino" id="home"><svg class="ruta" aria-hidden="true"><path class="halo"/><path class="puntos"/><path class="hecho"/></svg>
 
-  <!-- ============ HEADER ============ -->
-  <header>
-    <div class="wrap nav">
-      <a href="#home" class="logo" aria-label="HSK 1 Lan home">
-        <span class="orchid" aria-hidden="true">
-          <img src="assets/logo.png" alt="" width="34" height="34" />
-        </span>
-        <span class="label">HSK 1 <b>Lan</b></span>
-      </a>
+<section class="cima"><div class="esc"><div class="amanece capa"><div class="sol mueve capa" data-p="0.25"><i class="en" style="--x:905;--y:312;--mx:112;--my:636;--r:620;background:radial-gradient(#FFEDB8cc,#FFE0A800 68%);animation-delay:-0s"></i><i class="en" style="--x:905;--y:312;--mx:112;--my:636;--r:268;background:#FFF1CC73;animation-delay:-1s"></i><i class="en" style="--x:905;--y:312;--mx:112;--my:636;--r:216;background:#FFF3D085;animation-delay:-2s"></i><i class="en" style="--x:905;--y:312;--mx:112;--my:636;--r:168;background:#FFF7E0;animation-delay:-3s"></i></div></div><picture><source media="(max-width:760px)" srcset="/assets/home/f_lejos_m.svg"><img class="mueve" data-p="0.18" src="/assets/home/h_lejos.svg" alt=""></picture></div><img class="nube" src="/assets/home/nube.svg" alt="" style="--w:230px;--y:13%;--d:300s;--e:-208s;--o:0.6"><img class="nube" src="/assets/home/nube.svg" alt="" style="--w:170px;--y:15%;--d:220s;--e:-168s;--o:0.8"><div class="esc"><picture><source media="(max-width:760px)" srcset="/assets/home/f_medio_m.svg"><img class="mueve" data-p="0.1" src="/assets/home/h_medio.svg" alt=""></picture><div class="capa mueve" data-p="0.13"><div class="en grulla" style="--x:1010;--y:205;--s:150;--d:70s;--e:-22s;--mx:150;--my:548;--ms:54"><svg class="" viewBox="-30 -30 60 60" aria-hidden="true"><g class="ala b"><path d="M-3 0C-6 -7.0200000000000005 -10.92 -14.82 -20.28 -15.600000000000001C-15.600000000000001 -10.14 -9.36 -3.12 4 1Z" fill="#FFFDF9"/><path d="M-20.28 -15.600000000000001C-15.600000000000001 -10.14 -10.92 -4.68 -6 -1" stroke="#3E3530" stroke-width="2.2" fill="none" stroke-linecap="round"/></g><ellipse rx="9" ry="3.25" fill="#FFFDF9"/><path d="M-8 1L-22 4M-8 2L-21 6" stroke="#3E3530" stroke-width=".9"/><path d="M7-1Q13-3 19-4" stroke="#3E3530" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="19.6" cy="-4.4" r="1.9" fill="#FFFDF9"/><circle cx="19.6" cy="-5.6" r="1" fill="#D9483B"/><path d="M21-4.2L26-3.4" stroke="#7A6A5C"/><g class="ala"><path d="M-3 0C-6 -9 -14 -19 -26 -20C-20 -13 -12 -4 4 1Z" fill="#FFFDF9"/><path d="M-26 -20C-20 -13 -14 -6 -6 -1" stroke="#3E3530" stroke-width="2.2" fill="none" stroke-linecap="round"/></g></svg></div><div class="en grulla" style="--x:950;--y:265;--s:104;--d:70s;--e:-20.4s;--mx:122;--my:572;--ms:38"><svg class="" viewBox="-30 -30 60 60" aria-hidden="true"><g class="ala b"><path d="M-3 0C-6 -7.0200000000000005 -10.92 -14.82 -20.28 -15.600000000000001C-15.600000000000001 -10.14 -9.36 -3.12 4 1Z" fill="#FFFDF9"/><path d="M-20.28 -15.600000000000001C-15.600000000000001 -10.14 -10.92 -4.68 -6 -1" stroke="#3E3530" stroke-width="2.2" fill="none" stroke-linecap="round"/></g><ellipse rx="9" ry="3.25" fill="#FFFDF9"/><path d="M-8 1L-22 4M-8 2L-21 6" stroke="#3E3530" stroke-width=".9"/><path d="M7-1Q13-3 19-4" stroke="#3E3530" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="19.6" cy="-4.4" r="1.9" fill="#FFFDF9"/><circle cx="19.6" cy="-5.6" r="1" fill="#D9483B"/><path d="M21-4.2L26-3.4" stroke="#7A6A5C"/><g class="ala"><path d="M-3 0C-6 -9 -14 -19 -26 -20C-20 -13 -12 -4 4 1Z" fill="#FFFDF9"/><path d="M-26 -20C-20 -13 -14 -6 -6 -1" stroke="#3E3530" stroke-width="2.2" fill="none" stroke-linecap="round"/></g></svg></div></div><picture><source media="(max-width:760px)" srcset="/assets/home/f_monte_m.svg"><img class="mueve" data-p="0" src="/assets/home/h_monte.svg" alt=""></picture><div class="en pieza solopc mueve" data-p="0.02" style="--x:1448;--y:500;width:calc(190*var(--u))"><svg class="" viewBox="0 -26 62 182" aria-hidden="true"><defs><linearGradient id="g30-5" gradientUnits="userSpaceOnUse" x1="0" y1="-14" x2="0" y2="150"><stop offset="0" stop-color="#F7DEC6"/><stop offset="0.62" stop-color="#F7DEC6" stop-opacity=".85"/><stop offset="1" stop-color="#F7DEC6" stop-opacity="0"/></linearGradient><linearGradient id="g31-5" gradientUnits="userSpaceOnUse" x1="0" y1="58" x2="0" y2="140"><stop offset="0" stop-color="#D7EDEA"/><stop offset="0.6" stop-color="#D7EDEA" stop-opacity=".85"/><stop offset="1" stop-color="#D7EDEA" stop-opacity="0"/></linearGradient></defs><g transform="translate(62 16) scale(1 1)"><path d="M6 -14Q-12 -13 -22 -5Q-35 4 -40 22Q-45 36 -44 52Q-55 59 -57 70Q-61 110 -55 150L6 150Z" fill="url(#g30-5)"/><path d="M-21 2Q-30 0 -31.5 12Q-32 34 -32 58L-25 58Q-25.5 22 -24.5 10Q-24 5 -21 2Z" fill="#E4F3F0"/><path d="M-35 60Q-41 99.0 -45 140L-25 140Q-27 99.0 -26 60Z" fill="url(#g31-5)"/><path d="M-31.5 12Q-32 34 -32 58M-35 62Q-41 99.0 -44 120M-30 66L-34 116" stroke="#fff" stroke-opacity=".85" stroke-width=".9" fill="none"/><ellipse cx="-29" cy="59" rx="9" ry="3" fill="#fff" opacity=".9"/><path d="M-11 14v26M-7 70v30M-50 78v22" stroke="#B2533C" stroke-opacity=".28"/><g transform="translate(-12 -9) scale(.62)"><path d="M-16 2Q-14-9-4-10Q6-13 12-6Q18-2 18 2Z" fill="#F7DEC6"/><path d="M-9-8Q-2-11 6-9" stroke="#fff" stroke-opacity="0.45" stroke-width="1.1" fill="none"/><path d="M0.0 -8.0L1.3 -12.2" stroke="#B2533C" stroke-width="4.40" stroke-linecap="round"/><path d="M1.3 -12.2L0.6 -16.1" stroke="#B2533C" stroke-width="4.05" stroke-linecap="round"/><path d="M0.6 -16.1L-1.6 -19.7" stroke="#B2533C" stroke-width="3.70" stroke-linecap="round"/><path d="M-1.6 -19.7L-4.5 -23.2" stroke="#B2533C" stroke-width="3.35" stroke-linecap="round"/><path d="M-4.5 -23.2L-7.4 -26.9" stroke="#B2533C" stroke-width="3.00" stroke-linecap="round"/><path d="M-7.4 -26.9L-9.6 -30.8" stroke="#B2533C" stroke-width="2.65" stroke-linecap="round"/><path d="M-9.6 -30.8L-10.3 -35.1" stroke="#B2533C" stroke-width="2.30" stroke-linecap="round"/><path d="M-10.3 -35.1L-9.0 -40.0" stroke="#B2533C" stroke-width="1.95" stroke-linecap="round"/><path d="M-3.3 -21.8Q-13.3 -19.8 -23.3 -24.8" stroke="#B2533C" stroke-width="1.8" fill="none"/><ellipse cx="-12.0" cy="-41.4" rx="15.0" ry="4.0" fill="#5F8A62"/><ellipse cx="-10.5" cy="-43.8" rx="11.7" ry="2.5" fill="#8FB07C"/><ellipse cx="0.0" cy="-32.4" rx="10.0" ry="3.25" fill="#5F8A62"/><ellipse cx="1.5" cy="-34.8" rx="7.8" ry="2.0" fill="#8FB07C"/><ellipse cx="-27.3" cy="-25.2" rx="11.0" ry="3.5" fill="#5F8A62"/><ellipse cx="-25.8" cy="-27.6" rx="8.6" ry="2.2" fill="#8FB07C"/><ellipse cx="-20.8" cy="-27.6" rx="7.0" ry="2.75" fill="#5F8A62"/><ellipse cx="-19.3" cy="-30.0" rx="5.5" ry="1.7" fill="#8FB07C"/></g><g transform="translate(-50 57) scale(.4)"><path d="M-16 2Q-14-9-4-10Q6-13 12-6Q18-2 18 2Z" fill="#F7DEC6"/><path d="M-9-8Q-2-11 6-9" stroke="#fff" stroke-opacity="0.45" stroke-width="1.1" fill="none"/><path d="M0.0 -8.0L1.3 -12.2" stroke="#B2533C" stroke-width="4.40" stroke-linecap="round"/><path d="M1.3 -12.2L0.6 -16.1" stroke="#B2533C" stroke-width="4.05" stroke-linecap="round"/><path d="M0.6 -16.1L-1.6 -19.7" stroke="#B2533C" stroke-width="3.70" stroke-linecap="round"/><path d="M-1.6 -19.7L-4.5 -23.2" stroke="#B2533C" stroke-width="3.35" stroke-linecap="round"/><path d="M-4.5 -23.2L-7.4 -26.9" stroke="#B2533C" stroke-width="3.00" stroke-linecap="round"/><path d="M-7.4 -26.9L-9.6 -30.8" stroke="#B2533C" stroke-width="2.65" stroke-linecap="round"/><path d="M-9.6 -30.8L-10.3 -35.1" stroke="#B2533C" stroke-width="2.30" stroke-linecap="round"/><path d="M-10.3 -35.1L-9.0 -40.0" stroke="#B2533C" stroke-width="1.95" stroke-linecap="round"/><path d="M-3.3 -21.8Q-13.3 -19.8 -23.3 -24.8" stroke="#B2533C" stroke-width="1.8" fill="none"/><ellipse cx="-12.0" cy="-41.4" rx="15.0" ry="4.0" fill="#5F8A62"/><ellipse cx="-10.5" cy="-43.8" rx="11.7" ry="2.5" fill="#8FB07C"/><ellipse cx="0.0" cy="-32.4" rx="10.0" ry="3.25" fill="#5F8A62"/><ellipse cx="1.5" cy="-34.8" rx="7.8" ry="2.0" fill="#8FB07C"/><ellipse cx="-27.3" cy="-25.2" rx="11.0" ry="3.5" fill="#5F8A62"/><ellipse cx="-25.8" cy="-27.6" rx="8.6" ry="2.2" fill="#8FB07C"/><ellipse cx="-20.8" cy="-27.6" rx="7.0" ry="2.75" fill="#5F8A62"/><ellipse cx="-19.3" cy="-30.0" rx="5.5" ry="1.7" fill="#8FB07C"/></g></g><path class="agua" style="--r:.9s" d="M32.5 24Q30.5 50 30.5 74" stroke="#fff" stroke-width="1.3" stroke-dasharray="7 11" stroke-linecap="round" fill="none"/><path class="agua" style="--r:1.2s" d="M35.5 22Q34.4 50 34.5 74" stroke="#fff" stroke-width="1" stroke-dasharray="4 13" stroke-linecap="round" fill="none"/><path class="agua" style="--r:1.1s" d="M28.5 80Q23 116 20 158" stroke="#fff" stroke-width="1.4" stroke-dasharray="9 12" stroke-linecap="round" fill="none"/><path class="agua" style="--r:.8s" d="M32 80Q29.5 116 28.5 158" stroke="#fff" stroke-width="1.1" stroke-dasharray="5 12" stroke-linecap="round" fill="none"/><path class="agua" style="--r:1.3s" d="M34.5 80Q33.5 116 33.5 158" stroke="#fff" stroke-width="1.2" stroke-dasharray="8 14" stroke-linecap="round" fill="none"/><ellipse class="espuma" cx="33" cy="75" rx="9.5" ry="3" fill="#fff"/></svg></div><i class="en wp" style="--x:781;--y:570;--mx:39;--my:788"></i><i class="en wp" style="--x:935;--y:690;--mx:66;--my:832"></i><i class="en wp" style="--x:800;--y:815;--mx:128;--my:866"></i><i class="en wp" style="--x:880;--y:935;--mx:196;--my:896"></i></div><div class="esc"><picture><source media="(max-width:760px)" srcset="/assets/home/f_mar1_m.svg"><img class="mar" style="--y:790;--my:735;--mw:1900;--d:19s" src="/assets/home/h_mar1.svg" alt=""></picture></div><div class="ancho"><div class="txt"><h1 class="entra">Learn Chinese from scratch, step by step</h1><p class="entra" style="--e:.12s">Grammar, characters, tones and conversations in short lessons, explained in plain English.</p><div class="entra" style="--e:.24s"><div class="bajar"><div class="tiendas"><a href="https://apps.apple.com/app/id6787200061" aria-label="Download on the App Store"><svg class="ic" viewBox="0 0 384 512" style="width:0.750em" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Download on the</small>App Store</span></a><a href="https://play.google.com/store/apps/details?id=com.hsklan.hsk1" aria-label="Get it on Google Play"><svg class="ic" viewBox="0 0 512 512" style="width:1.000em" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg><span><small>Get it on</small>Google Play</span></a></div><div class="qr"><img src="/assets/home/qr.svg" alt="QR code to open hsklan.com on your phone" width="84" height="84"><span>Scan it with<br>your phone</span></div></div></div><p class="nota entra" style="--e:.34s">Free to start, with no account and no ads. Works offline.</p></div><div class="tel entra" style="--e:.2s"><div class="movil "><div class="pant"><img src="/assets/home/en/hoguera.webp" alt="Conversation practice by the campfire" fetchpriority="high" width="640" height="1422" decoding="async"></div></div></div></div><div class="esc" style="z-index:3"><picture><source media="(max-width:760px)" srcset="/assets/home/f_mar2_m.svg"><img class="mar" style="--y:852;--my:746;--mw:1900;--d:13s;animation-direction:alternate-reverse" src="/assets/home/h_mar2.svg" alt=""></picture></div></section>
 
-      <nav class="menu" id="menu" aria-label="Main navigation">
-        <a class="link" href="#features">About the app</a>
-        <a class="link" href="#pricing">Pricing</a>
-        <a class="link" href="#faq">FAQ</a>
-        <a class="link" href="#download">Download</a>
-      </nav>
+<section class="tramo " id="features" style="--fondo:linear-gradient(#FDEBD8,#FEF5E8)"><div class="sierra"><img class="mueve" data-p="0.05" src="/assets/home/s1a.svg" alt=""><img class="mueve" data-p="0.015" src="/assets/home/s1b.svg" alt=""></div><img class="nube" src="/assets/home/nube.svg" alt="" style="--w:220px;--y:9%;--d:260s;--e:-88s;--o:0.9"><div class="adorno mueve" data-p="-0.03" style="left:0;bottom:-60px;width:min(8.4vw,135px);scale:-1 1"><svg class="" viewBox="0 -26 62 182" aria-hidden="true"><defs><linearGradient id="g30-8" gradientUnits="userSpaceOnUse" x1="0" y1="-14" x2="0" y2="150"><stop offset="0" stop-color="#F7DEC6"/><stop offset="0.62" stop-color="#F7DEC6" stop-opacity=".85"/><stop offset="1" stop-color="#F7DEC6" stop-opacity="0"/></linearGradient><linearGradient id="g31-8" gradientUnits="userSpaceOnUse" x1="0" y1="58" x2="0" y2="140"><stop offset="0" stop-color="#D7EDEA"/><stop offset="0.6" stop-color="#D7EDEA" stop-opacity=".85"/><stop offset="1" stop-color="#D7EDEA" stop-opacity="0"/></linearGradient></defs><g transform="translate(62 16) scale(1 1)"><path d="M6 -14Q-12 -13 -22 -5Q-35 4 -40 22Q-45 36 -44 52Q-55 59 -57 70Q-61 110 -55 150L6 150Z" fill="url(#g30-8)"/><path d="M-21 2Q-30 0 -31.5 12Q-32 34 -32 58L-25 58Q-25.5 22 -24.5 10Q-24 5 -21 2Z" fill="#E4F3F0"/><path d="M-35 60Q-41 99.0 -45 140L-25 140Q-27 99.0 -26 60Z" fill="url(#g31-8)"/><path d="M-31.5 12Q-32 34 -32 58M-35 62Q-41 99.0 -44 120M-30 66L-34 116" stroke="#fff" stroke-opacity=".85" stroke-width=".9" fill="none"/><ellipse cx="-29" cy="59" rx="9" ry="3" fill="#fff" opacity=".9"/><path d="M-11 14v26M-7 70v30M-50 78v22" stroke="#B2533C" stroke-opacity=".28"/><g transform="translate(-12 -9) scale(.62)"><path d="M-16 2Q-14-9-4-10Q6-13 12-6Q18-2 18 2Z" fill="#F7DEC6"/><path d="M-9-8Q-2-11 6-9" stroke="#fff" stroke-opacity="0.45" stroke-width="1.1" fill="none"/><path d="M0.0 -8.0L1.3 -12.2" stroke="#B2533C" stroke-width="4.40" stroke-linecap="round"/><path d="M1.3 -12.2L0.6 -16.1" stroke="#B2533C" stroke-width="4.05" stroke-linecap="round"/><path d="M0.6 -16.1L-1.6 -19.7" stroke="#B2533C" stroke-width="3.70" stroke-linecap="round"/><path d="M-1.6 -19.7L-4.5 -23.2" stroke="#B2533C" stroke-width="3.35" stroke-linecap="round"/><path d="M-4.5 -23.2L-7.4 -26.9" stroke="#B2533C" stroke-width="3.00" stroke-linecap="round"/><path d="M-7.4 -26.9L-9.6 -30.8" stroke="#B2533C" stroke-width="2.65" stroke-linecap="round"/><path d="M-9.6 -30.8L-10.3 -35.1" stroke="#B2533C" stroke-width="2.30" stroke-linecap="round"/><path d="M-10.3 -35.1L-9.0 -40.0" stroke="#B2533C" stroke-width="1.95" stroke-linecap="round"/><path d="M-3.3 -21.8Q-13.3 -19.8 -23.3 -24.8" stroke="#B2533C" stroke-width="1.8" fill="none"/><ellipse cx="-12.0" cy="-41.4" rx="15.0" ry="4.0" fill="#5F8A62"/><ellipse cx="-10.5" cy="-43.8" rx="11.7" ry="2.5" fill="#8FB07C"/><ellipse cx="0.0" cy="-32.4" rx="10.0" ry="3.25" fill="#5F8A62"/><ellipse cx="1.5" cy="-34.8" rx="7.8" ry="2.0" fill="#8FB07C"/><ellipse cx="-27.3" cy="-25.2" rx="11.0" ry="3.5" fill="#5F8A62"/><ellipse cx="-25.8" cy="-27.6" rx="8.6" ry="2.2" fill="#8FB07C"/><ellipse cx="-20.8" cy="-27.6" rx="7.0" ry="2.75" fill="#5F8A62"/><ellipse cx="-19.3" cy="-30.0" rx="5.5" ry="1.7" fill="#8FB07C"/></g><g transform="translate(-50 57) scale(.4)"><path d="M-16 2Q-14-9-4-10Q6-13 12-6Q18-2 18 2Z" fill="#F7DEC6"/><path d="M-9-8Q-2-11 6-9" stroke="#fff" stroke-opacity="0.45" stroke-width="1.1" fill="none"/><path d="M0.0 -8.0L1.3 -12.2" stroke="#B2533C" stroke-width="4.40" stroke-linecap="round"/><path d="M1.3 -12.2L0.6 -16.1" stroke="#B2533C" stroke-width="4.05" stroke-linecap="round"/><path d="M0.6 -16.1L-1.6 -19.7" stroke="#B2533C" stroke-width="3.70" stroke-linecap="round"/><path d="M-1.6 -19.7L-4.5 -23.2" stroke="#B2533C" stroke-width="3.35" stroke-linecap="round"/><path d="M-4.5 -23.2L-7.4 -26.9" stroke="#B2533C" stroke-width="3.00" stroke-linecap="round"/><path d="M-7.4 -26.9L-9.6 -30.8" stroke="#B2533C" stroke-width="2.65" stroke-linecap="round"/><path d="M-9.6 -30.8L-10.3 -35.1" stroke="#B2533C" stroke-width="2.30" stroke-linecap="round"/><path d="M-10.3 -35.1L-9.0 -40.0" stroke="#B2533C" stroke-width="1.95" stroke-linecap="round"/><path d="M-3.3 -21.8Q-13.3 -19.8 -23.3 -24.8" stroke="#B2533C" stroke-width="1.8" fill="none"/><ellipse cx="-12.0" cy="-41.4" rx="15.0" ry="4.0" fill="#5F8A62"/><ellipse cx="-10.5" cy="-43.8" rx="11.7" ry="2.5" fill="#8FB07C"/><ellipse cx="0.0" cy="-32.4" rx="10.0" ry="3.25" fill="#5F8A62"/><ellipse cx="1.5" cy="-34.8" rx="7.8" ry="2.0" fill="#8FB07C"/><ellipse cx="-27.3" cy="-25.2" rx="11.0" ry="3.5" fill="#5F8A62"/><ellipse cx="-25.8" cy="-27.6" rx="8.6" ry="2.2" fill="#8FB07C"/><ellipse cx="-20.8" cy="-27.6" rx="7.0" ry="2.75" fill="#5F8A62"/><ellipse cx="-19.3" cy="-30.0" rx="5.5" ry="1.7" fill="#8FB07C"/></g></g><path class="agua" style="--r:.9s" d="M32.5 24Q30.5 50 30.5 74" stroke="#fff" stroke-width="1.3" stroke-dasharray="7 11" stroke-linecap="round" fill="none"/><path class="agua" style="--r:1.2s" d="M35.5 22Q34.4 50 34.5 74" stroke="#fff" stroke-width="1" stroke-dasharray="4 13" stroke-linecap="round" fill="none"/><path class="agua" style="--r:1.1s" d="M28.5 80Q23 116 20 158" stroke="#fff" stroke-width="1.4" stroke-dasharray="9 12" stroke-linecap="round" fill="none"/><path class="agua" style="--r:.8s" d="M32 80Q29.5 116 28.5 158" stroke="#fff" stroke-width="1.1" stroke-dasharray="5 12" stroke-linecap="round" fill="none"/><path class="agua" style="--r:1.3s" d="M34.5 80Q33.5 116 33.5 158" stroke="#fff" stroke-width="1.2" stroke-dasharray="8 14" stroke-linecap="round" fill="none"/><ellipse class="espuma" cx="33" cy="75" rx="9.5" ry="3" fill="#fff"/></svg></div><div class="ancho"><div class="txt"><h2>Grammar, step by step</h2><p>There are 37 short lessons in 12 stages. You start with the tones and your first sentences, and little by little you learn to introduce yourself, ask how much something costs or talk about what you did yesterday.</p></div><div class="med"><b lang="zh">语</b><span><i>yǔ</i> language</span></div><div class="vis"><div class="dos"><div class="movil "><div class="pant "><img src="/assets/home/en/mapa.webp" alt="The course map, with the mountain and its stages" loading="lazy" width="640" height="1422" decoding="async"></div></div><div class="movil baja"><div class="pant "><img src="/assets/home/en/leccion.webp" alt="A lesson that builds a sentence" loading="lazy" width="640" height="1422" decoding="async"></div></div></div></div></div></section>
 
-      <div class="nav-right">
-        <div class="lang" id="lang">
-          <button id="langBtn" aria-haspopup="true" aria-expanded="false">
-            <i class="fa-solid fa-globe" aria-hidden="true"></i>
-            <span>EN</span>
-            <i class="fa-solid fa-chevron-down" style="font-size:.7rem" aria-hidden="true"></i>
-          </button>
-          <ul role="menu" aria-label="Select language">
-            <li><a href="index.html" hreflang="en" aria-current="true" role="menuitem">English</a></li>
-            <li><a href="es/index.html" hreflang="es" role="menuitem">Español</a></li>
-            <li><a href="fr/index.html" hreflang="fr" role="menuitem">Français</a></li>
-            <li><a href="de/index.html" hreflang="de" role="menuitem">Deutsch</a></li>
-            <li><a href="it/index.html" hreflang="it" role="menuitem">Italiano</a></li>
-            <li><a href="ja/index.html" hreflang="ja" role="menuitem">日本語</a></li>
-            <li><a href="ca/index.html" hreflang="ca" role="menuitem">Català</a></li>
-            <li><a href="cs/index.html" hreflang="cs" role="menuitem">Čeština</a></li>
-            <li><a href="pt/index.html" hreflang="pt" role="menuitem">Português</a></li>
-          </ul>
-        </div>
-        <a href="#download" class="btn btn-primary" style="padding:9px 18px;font-size:.9rem">Get started</a>
-        <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
-      </div>
-    </div>
-  </header>
+<section class="tramo par" id="caracteres" style="--fondo:linear-gradient(#FEF5E8,#FDF1DF)"><div class="sierra"><img class="mueve" data-p="0.05" src="/assets/home/s2a.svg" alt=""><img class="mueve" data-p="0.015" src="/assets/home/s2b.svg" alt=""></div><img class="nube" src="/assets/home/nube.svg" alt="" style="--w:190px;--y:14%;--d:240s;--e:-140s;--o:0.85"><div class="adorno mueve" data-p="-0.03" style="right:1.5%;bottom:-30px;width:min(23vw,330px);scale:-1 1"><svg class="" viewBox="-30 -60 150 66" aria-hidden="true"><g transform="scale(.8)"><path d="M-16 2Q-14-9-4-10Q6-13 12-6Q18-2 18 2Z" fill="#F7DEC6"/><path d="M-9-8Q-2-11 6-9" stroke="#fff" stroke-opacity="0.45" stroke-width="1.1" fill="none"/><path d="M0.0 -8.0L-1.3 -12.2" stroke="#B2533C" stroke-width="4.40" stroke-linecap="round"/><path d="M-1.3 -12.2L-0.6 -16.1" stroke="#B2533C" stroke-width="4.05" stroke-linecap="round"/><path d="M-0.6 -16.1L1.6 -19.7" stroke="#B2533C" stroke-width="3.70" stroke-linecap="round"/><path d="M1.6 -19.7L4.5 -23.2" stroke="#B2533C" stroke-width="3.35" stroke-linecap="round"/><path d="M4.5 -23.2L7.4 -26.9" stroke="#B2533C" stroke-width="3.00" stroke-linecap="round"/><path d="M7.4 -26.9L9.6 -30.8" stroke="#B2533C" stroke-width="2.65" stroke-linecap="round"/><path d="M9.6 -30.8L10.3 -35.1" stroke="#B2533C" stroke-width="2.30" stroke-linecap="round"/><path d="M10.3 -35.1L9.0 -40.0" stroke="#B2533C" stroke-width="1.95" stroke-linecap="round"/><path d="M3.3 -21.8Q13.3 -19.8 23.3 -24.8" stroke="#B2533C" stroke-width="1.8" fill="none"/><ellipse cx="12.0" cy="-41.4" rx="15.0" ry="4.0" fill="#5F8A62"/><ellipse cx="10.5" cy="-43.8" rx="11.7" ry="2.5" fill="#8FB07C"/><ellipse cx="0.0" cy="-32.4" rx="10.0" ry="3.25" fill="#5F8A62"/><ellipse cx="-1.5" cy="-34.8" rx="7.8" ry="2.0" fill="#8FB07C"/><ellipse cx="27.3" cy="-25.2" rx="11.0" ry="3.5" fill="#5F8A62"/><ellipse cx="25.8" cy="-27.6" rx="8.6" ry="2.2" fill="#8FB07C"/><ellipse cx="20.8" cy="-27.6" rx="7.0" ry="2.75" fill="#5F8A62"/><ellipse cx="19.3" cy="-30.0" rx="5.5" ry="1.7" fill="#8FB07C"/></g><g transform="translate(72 2) scale(1.2)"><path d="M-16 2Q-14-9-4-10Q6-13 12-6Q18-2 18 2Z" fill="#F7DEC6"/><path d="M-9-8Q-2-11 6-9" stroke="#fff" stroke-opacity="0.45" stroke-width="1.1" fill="none"/><path d="M0.0 -8.0L-1.3 -12.2" stroke="#B2533C" stroke-width="4.40" stroke-linecap="round"/><path d="M-1.3 -12.2L-0.6 -16.1" stroke="#B2533C" stroke-width="4.05" stroke-linecap="round"/><path d="M-0.6 -16.1L1.6 -19.7" stroke="#B2533C" stroke-width="3.70" stroke-linecap="round"/><path d="M1.6 -19.7L4.5 -23.2" stroke="#B2533C" stroke-width="3.35" stroke-linecap="round"/><path d="M4.5 -23.2L7.4 -26.9" stroke="#B2533C" stroke-width="3.00" stroke-linecap="round"/><path d="M7.4 -26.9L9.6 -30.8" stroke="#B2533C" stroke-width="2.65" stroke-linecap="round"/><path d="M9.6 -30.8L10.3 -35.1" stroke="#B2533C" stroke-width="2.30" stroke-linecap="round"/><path d="M10.3 -35.1L9.0 -40.0" stroke="#B2533C" stroke-width="1.95" stroke-linecap="round"/><path d="M3.3 -21.8Q13.3 -19.8 23.3 -24.8" stroke="#B2533C" stroke-width="1.8" fill="none"/><ellipse cx="12.0" cy="-41.4" rx="15.0" ry="4.0" fill="#5F8A62"/><ellipse cx="10.5" cy="-43.8" rx="11.7" ry="2.5" fill="#8FB07C"/><ellipse cx="0.0" cy="-32.4" rx="10.0" ry="3.25" fill="#5F8A62"/><ellipse cx="-1.5" cy="-34.8" rx="7.8" ry="2.0" fill="#8FB07C"/><ellipse cx="27.3" cy="-25.2" rx="11.0" ry="3.5" fill="#5F8A62"/><ellipse cx="25.8" cy="-27.6" rx="8.6" ry="2.2" fill="#8FB07C"/><ellipse cx="20.8" cy="-27.6" rx="7.0" ry="2.75" fill="#5F8A62"/><ellipse cx="19.3" cy="-30.0" rx="5.5" ry="1.7" fill="#8FB07C"/></g></svg></div><div class="ancho"><div class="txt"><h2>Understand every character</h2><p>Chinese characters are built from radicals. Once you know <span lang="zh">女</span> (nǚ), woman, and <span lang="zh">子</span> (zǐ), child, you can understand <span lang="zh">好</span> (hǎo), which means good. The app has 90 radicals, each with its origin and its strokes.</p></div><div class="med"><b lang="zh">字</b><span><i>zì</i> character</span></div><div class="vis"><div class="hao" data-hao="{&quot;toca&quot;: &quot;Tap both radicals&quot;, &quot;js_nv&quot;: &quot;&lt;span lang=\&quot;zh\&quot;&gt;女&lt;/span&gt; is woman. Now tap &lt;span lang=\&quot;zh\&quot;&gt;子&lt;/span&gt;.&quot;, &quot;js_zi&quot;: &quot;&lt;span lang=\&quot;zh\&quot;&gt;子&lt;/span&gt; is child. Now tap &lt;span lang=\&quot;zh\&quot;&gt;女&lt;/span&gt;.&quot;, &quot;js_y&quot;: &quot;&lt;span lang=\&quot;zh\&quot;&gt;女&lt;/span&gt; and &lt;span lang=\&quot;zh\&quot;&gt;子&lt;/span&gt; make…&quot;, &quot;js_fin&quot;: &quot;hǎo&quot;, &quot;js_bueno&quot;: &quot;good&quot;, &quot;js_otra&quot;: &quot;Again&quot;}"><div class="rads"><button type="button" class="rad" data-r="0"><b lang="zh">女</b><span><i class="t3">nǚ</i> woman</span></button><span class="mas" aria-hidden="true">+</span><button type="button" class="rad" data-r="1"><b lang="zh">子</b><span><i class="t3">zǐ</i> child</span></button></div><div class="hoja"><svg viewBox="0 0 1024 1024" role="img" aria-label="El carácter 好, trazo a trazo"></svg></div><p class="res" aria-live="polite"><span class="pista">Tap both radicals</span></p></div></div></div></section>
 
-  <main>
-    <!-- HERO -->
-    <section id="home" class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <span class="eyebrow"><span class="han">汉语</span> HSK1 · Mandarin Chinese</span>
-          <h1>Learn <span class="hl">Chinese</span> and pass the <span class="hl">HSK1</span> with <span class="brand">HSK 1 Lan</span></h1>
-          <p class="sub">All the official HSK1 content in one app: 90 radicals, 150 words and 150 practice phrases, each one explained in real depth so you start Chinese on the right foot.</p>
-          <div class="hero-cta">
-            <a href="#download" class="btn btn-primary"><i class="fa-solid fa-download" aria-hidden="true"></i> Download free</a>
-          </div>
-          <p class="hero-note"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Free to start · No account needed · Available in 11 languages</p>
-        </div>
-        <div>
-          <!-- App-preview bento cluster (real features only; placeholder visuals) -->
-          <div class="hero-bento" role="img" aria-label="App preview: the word 好 (hǎo, good), its radicals 女 and 子, and the phrase 你好 (nǐ hǎo, hello) with tone-coloured pinyin">
-            <div class="bx bx-char">
-              <span class="tag tag-gold corner-tag">Word</span>
-              <div class="ch hz">好</div>
-              <div class="py">hǎo</div>
-              <div class="mn">good</div>
-            </div>
-            <div class="bx bx-rad">
-              <div class="k">Radicals</div>
-              <div class="mini-rad"><span>女</span><span>子</span></div>
-              <div class="gloss">woman · child</div>
-            </div>
-            <div class="bx bx-phrase">
-              <div class="k">Phrase</div>
-              <div class="phrase-hz hz">你好</div>
-              <div class="tone-row">
-                <b style="color:var(--t3)">nǐ</b>
-                <b style="color:var(--t3)">hǎo</b>
-              </div>
-              <div class="gloss">hello</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="tramo " id="conversa" style="--fondo:linear-gradient(#FDF1DF,#FCE2C0)"><div class="sierra"><img class="mueve" data-p="0.05" src="/assets/home/s3a.svg" alt=""><img class="mueve" data-p="0.015" src="/assets/home/s3b.svg" alt=""></div><img class="nube" src="/assets/home/nube.svg" alt="" style="--w:210px;--y:11%;--d:280s;--e:-60s;--o:0.85"><div class="adorno mueve" data-p="-0.03" style="left:1%;bottom:-40px;width:min(19vw,270px)"><svg class="" viewBox="-20 -160 150 164" aria-hidden="true"><g class="cana" style="--r:5s;--g:1.6deg"><g transform="translate(8 0)"><path d="M0 0Q1.7999999999999998 -54.0 6 -108" stroke="#5F8A62" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M-2.3 -21.6h6" stroke="#FCE9D8" stroke-width="1.4"/><path d="M-1.6 -43.2h6" stroke="#FCE9D8" stroke-width="1.4"/><path d="M-0.8 -64.8h6" stroke="#FCE9D8" stroke-width="1.4"/><path d="M-0.1 -86.4h6" stroke="#FCE9D8" stroke-width="1.4"/><ellipse cx="15.0" cy="-100.0" rx="10" ry="2.6" fill="#8FB07C" transform="rotate(-25 15.0 -100.0)"/><ellipse cx="-2.0" cy="-94.0" rx="9" ry="2.6" fill="#8FB07C" transform="rotate(25 -2.0 -94.0)"/><ellipse cx="12.6" cy="-70.2" rx="9" ry="2.6" fill="#8FB07C" transform="rotate(-15 12.6 -70.2)"/><ellipse cx="-5.0" cy="-59.4" rx="8" ry="2.6" fill="#8FB07C" transform="rotate(20 -5.0 -59.4)"/></g></g><g class="cana" style="--r:6.4s;--g:2deg"><g transform="translate(32 0)"><path d="M0 0Q3.0 -69.0 10 -138" stroke="#5F8A62" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M-1.8 -27.6h6" stroke="#FCE9D8" stroke-width="1.4"/><path d="M-0.6 -55.2h6" stroke="#FCE9D8" stroke-width="1.4"/><path d="M0.6 -82.8h6" stroke="#FCE9D8" stroke-width="1.4"/><path d="M1.8 -110.4h6" stroke="#FCE9D8" stroke-width="1.4"/><ellipse cx="19.0" cy="-130.0" rx="10" ry="2.6" fill="#8FB07C" transform="rotate(-25 19.0 -130.0)"/><ellipse cx="2.0" cy="-124.0" rx="9" ry="2.6" fill="#8FB07C" transform="rotate(25 2.0 -124.0)"/><ellipse cx="15.0" cy="-89.7" rx="9" ry="2.6" fill="#8FB07C" transform="rotate(-15 15.0 -89.7)"/><ellipse cx="-3.0" cy="-75.9" rx="8" ry="2.6" fill="#8FB07C" transform="rotate(20 -3.0 -75.9)"/></g></g><g class="cana" style="--r:4.6s;--g:2.4deg"><g transform="translate(60 0)"><path d="M0 0Q3.5999999999999996 -48.0 12 -96" stroke="#5F8A62" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M-1.6 -19.2h6" stroke="#FCE9D8" stroke-width="1.4"/><path d="M-0.1 -38.4h6" stroke="#FCE9D8" stroke-width="1.4"/><path d="M1.3 -57.6h6" stroke="#FCE9D8" stroke-width="1.4"/><path d="M2.8 -76.8h6" stroke="#FCE9D8" stroke-width="1.4"/><ellipse cx="21.0" cy="-88.0" rx="10" ry="2.6" fill="#8FB07C" transform="rotate(-25 21.0 -88.0)"/><ellipse cx="4.0" cy="-82.0" rx="9" ry="2.6" fill="#8FB07C" transform="rotate(25 4.0 -82.0)"/><ellipse cx="16.2" cy="-62.4" rx="9" ry="2.6" fill="#8FB07C" transform="rotate(-15 16.2 -62.4)"/><ellipse cx="-2.0" cy="-52.8" rx="8" ry="2.6" fill="#8FB07C" transform="rotate(20 -2.0 -52.8)"/></g></g><g class="cana" style="--r:5.7s;--g:1.5deg"><g transform="translate(84 0)"><path d="M0 0Q2.4 -60.0 8 -120" stroke="#5F8A62" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M-2.0 -24.0h6" stroke="#FCE9D8" stroke-width="1.4"/><path d="M-1.1 -48.0h6" stroke="#FCE9D8" stroke-width="1.4"/><path d="M-0.1 -72.0h6" stroke="#FCE9D8" stroke-width="1.4"/><path d="M0.8 -96.0h6" stroke="#FCE9D8" stroke-width="1.4"/><ellipse cx="17.0" cy="-112.0" rx="10" ry="2.6" fill="#8FB07C" transform="rotate(-25 17.0 -112.0)"/><ellipse cx="0.0" cy="-106.0" rx="9" ry="2.6" fill="#8FB07C" transform="rotate(25 0.0 -106.0)"/><ellipse cx="13.8" cy="-78.0" rx="9" ry="2.6" fill="#8FB07C" transform="rotate(-15 13.8 -78.0)"/><ellipse cx="-4.0" cy="-66.0" rx="8" ry="2.6" fill="#8FB07C" transform="rotate(20 -4.0 -66.0)"/></g></g></svg></div><div class="ancho"><div class="txt"><h2>Listen and talk in real situations</h2><p>You go to your first class, buy something at a store or make plans to see a movie. You can listen to every sentence, slowed down too, and the pinyin has a color for each tone.</p></div><div class="med"><b lang="zh">听</b><span><i>tīng</i> to listen</span></div><div class="vis"><div class="movil "><div class="pant "><img src="/assets/home/en/cine.webp" alt="A conversation at the movies" loading="lazy" width="640" height="1422" decoding="async"></div></div></div></div></section>
 
-    <!-- COUNTERS (real content figures only) -->
-    <section class="counters">
-      <div class="wrap counters-grid">
-        <div class="counter reveal"><div class="num" data-target="90"></div><div class="label">Chinese radicals</div></div>
-        <div class="counter reveal"><div class="num" data-target="150"></div><div class="label">HSK1 words</div></div>
-        <div class="counter reveal"><div class="num" data-target="150"></div><div class="label">Practice phrases</div></div>
-        <div class="counter reveal"><div class="num" data-target="11"></div><div class="label">Languages supported</div></div>
-      </div>
-    </section>
+<section class="tramo par" id="escribe" style="--fondo:linear-gradient(#FCE2C0,#F8C9A4 55%,#F0AC8C)"><div class="sierra"><img class="mueve" data-p="0.05" src="/assets/home/s4a.svg" alt=""><img class="mueve" data-p="0.015" src="/assets/home/s4b.svg" alt=""></div><div class="ancho"><div class="txt"><h2>Practice your handwriting</h2><p>You see the stroke order and write the characters with your finger. When you finish, you have your first page of Chinese, in your own handwriting.</p></div><div class="med"><b lang="zh">写</b><span><i>xiě</i> to write</span></div><div class="vis"><div class="movil "><div class="pant "><img src="/assets/home/en/hoja.webp" alt="A page with three handwritten characters" loading="lazy" width="640" height="1422" decoding="async"></div></div></div></div></section>
 
-    <!-- LANGUAGES (panel under the stats) -->
-    <section class="langs langs-top">
-      <div class="wrap">
-        <div class="lang-mini reveal">
-          <span class="eyebrow"><span class="han">语言</span> Learn in your language</span>
-          <div class="lang-chips">
-            <span>العربية</span>
-            <span>Català</span>
-            <span>Deutsch</span>
-            <span>English</span>
-            <span>Español</span>
-            <span>Français</span>
-            <span>Italiano</span>
-            <span>日本語</span>
-            <span>한국어</span>
-            <span>Português</span>
-            <span>Tiếng Việt</span>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="tramo historia" id="historia"><div class="cielo"></div><div class="luna mueve" data-p="0.06"></div><div class="ocaso mueve" data-p="0.05"></div><div class="sierra"><img class="mueve" data-p="0.06" src="/assets/home/n1.svg" alt=""><img class="mueve" data-p="0.03" src="/assets/home/n2.svg" alt=""><img class="mueve" data-p="0" src="/assets/home/n3.svg" alt=""></div><div class="guirnalda" aria-hidden="true"><svg class="hilo" viewBox="0 0 340 90"><path d="M345-10Q290 70 200 52T-6 6" fill="none" stroke="#8C6240" stroke-width="2"/></svg><b style="--x:18%;--y:28%;--w:40px;--r:3.6s"><svg class="" viewBox="-18 0 36 36" aria-hidden="true"><path d="M0 0V6" stroke="#8C6240"/><rect x="-6" y="5" width="12" height="3" rx="1" fill="#D4AA5C"/><ellipse cy="17" rx="11" ry="10" fill="#E0644F"/><ellipse cy="17.5" rx="6" ry="6.5" fill="#FFB36B" opacity=".55"/><path d="M-4 8Q-7 17-4 26M4 8Q7 17 4 26" stroke="#C24A37" fill="none"/><rect x="-6" y="26" width="12" height="3" rx="1" fill="#D4AA5C"/><path d="M0 29V35" stroke="#D4AA5C" stroke-width="1.4" stroke-linecap="round"/></svg></b><b style="--x:47%;--y:55%;--w:54px;--r:4.4s"><svg class="" viewBox="-18 0 36 36" aria-hidden="true"><path d="M0 0V6" stroke="#8C6240"/><rect x="-6" y="5" width="12" height="3" rx="1" fill="#D4AA5C"/><ellipse cy="17" rx="11" ry="10" fill="#E0644F"/><ellipse cy="17.5" rx="6" ry="6.5" fill="#FFB36B" opacity=".55"/><path d="M-4 8Q-7 17-4 26M4 8Q7 17 4 26" stroke="#C24A37" fill="none"/><rect x="-6" y="26" width="12" height="3" rx="1" fill="#D4AA5C"/><path d="M0 29V35" stroke="#D4AA5C" stroke-width="1.4" stroke-linecap="round"/></svg></b><b style="--x:78%;--y:60%;--w:46px;--r:3.9s"><svg class="" viewBox="-18 0 36 36" aria-hidden="true"><path d="M0 0V6" stroke="#8C6240"/><rect x="-6" y="5" width="12" height="3" rx="1" fill="#D4AA5C"/><ellipse cy="17" rx="11" ry="10" fill="#E0644F"/><ellipse cy="17.5" rx="6" ry="6.5" fill="#FFB36B" opacity=".55"/><path d="M-4 8Q-7 17-4 26M4 8Q7 17 4 26" stroke="#C24A37" fill="none"/><rect x="-6" y="26" width="12" height="3" rx="1" fill="#D4AA5C"/><path d="M0 29V35" stroke="#D4AA5C" stroke-width="1.4" stroke-linecap="round"/></svg></b></div><div class="aldea"><img src="/assets/home/aldea.svg" alt=""></div><div class="niebla"><img class="mar" style="--y:0;--my:0;--mw:1900;--d:17s" src="/assets/home/h_mar2.svg" alt=""></div><div class="ancho"><div class="med"><b lang="zh">史</b><span><i>shǐ</i> history</span></div><div class="txt"><h2>Discover the history and culture of China</h2><p>Short illustrated stories to read when you feel like a break. Find out how the Great Wall was built, who Confucius was and what adventures Sun Wukong had.</p></div><div class="hist"><figure><img src="/assets/home/muralla.webp" alt="The Great Wall among mountains" loading="lazy" decoding="async"><figcaption>The Great Wall</figcaption></figure><figure class="alta"><img src="/assets/home/confucio.webp" alt="Old portrait of Confucius" loading="lazy" decoding="async"><figcaption>Confucius</figcaption></figure><figure><img src="/assets/home/wukong.webp" alt="Print of Sun Wukong with his staff" loading="lazy" decoding="async" style="object-position:60% 40%"><figcaption>Sun Wukong</figcaption></figure></div></div></section>
 
-    <!-- FEATURES (bento grid — real app features) -->
-    <section id="features" class="features">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow"><span class="han">关于</span> About the app</span>
-          <h2 class="section-title">Everything you need to pass HSK1</h2>
-          <p>A focused app that gathers all the official HSK1 content in one place: radicals, vocabulary and phrases, each explained in real depth so you get a clear, practical start in Chinese.</p>
-        </div>
-        <div class="bento">
-          <article class="tile reveal">
-            <div class="ic hz" aria-hidden="true">部</div>
-            <h3>Every radical, explained</h3>
-            <p>Each radical comes with its origin, meaning, a curiosity, the number and order of strokes, and the words where it appears, so you understand the building blocks behind each character.</p>
-            <span class="watermark hz" aria-hidden="true">部</span>
-          </article>
-          <article class="tile reveal">
-            <div class="ic hz" aria-hidden="true">词</div>
-            <h3>The official HSK1 vocabulary</h3>
-            <p>All 150 official HSK1 words, each with its origin, a curiosity, pinyin, meaning, synonyms and an example sentence so you know how to use it.</p>
-            <span class="watermark hz" aria-hidden="true">词</span>
-          </article>
-          <article class="tile reveal">
-            <div class="ic hz" aria-hidden="true">句</div>
-            <h3>150 practice phrases</h3>
-            <p>A selection of 150 practice phrases across three levels (easy, medium and hard) using HSK1 vocabulary, with a few HSK2 words in the trickiest ones, so you practise grammar.</p>
-            <span class="watermark hz" aria-hidden="true">句</span>
-          </article>
-          <article class="tile reveal">
-            <div class="ic hz" aria-hidden="true">音</div>
-            <h3>Tone-coloured pinyin and audio</h3>
-            <p>A pinyin system with a colour for each tone so you can tell them apart, and audio at different speeds for listening practice.</p>
-            <span class="watermark hz" aria-hidden="true">音</span>
-          </article>
-        </div>
-      </div>
-    </section>
+<section class="llano" id="pricing"><div class="ancho col"><h2>Start for free</h2><div class="planes"><article><h3>Free</h3><p class="pr" data-price="free">$0</p><p class="pq">No time limit.</p><ul><li>The first two grammar stages</li><li>One conversation practice</li><li>30 words, 30 radicals and 30 phrases</li><li>The first story from China</li></ul><a class="btn" href="#download" data-tienda>Start for free</a></article><article class="pro"><h3>HSK 1 Lan Pro</h3><p class="pr" data-price="life">$14.99</p><p class="pq">One payment, yours forever. <span data-si-mes>Or <span data-price="month">$5.99</span> a month, if you prefer.</span></p><ul><li>All 12 grammar stages</li><li>The conversations along the whole path</li><li>161 words, 90 radicals and 150 phrases</li><li>The stories from China and the extras</li></ul><p class="dentro">You buy it inside the app, whenever you want.</p></article></div></div></section>
 
-    <!-- METHOD / HOW TO LEARN (the study routine the app is built around) -->
-    <section id="method">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow"><span class="han">方法</span> The method</span>
-          <h2 class="section-title">How to internalise each character</h2>
-          <p>This is the recommended routine the app is built around: keep a notebook beside you and let HSK 1 Lan guide you at every step, for each radical and word you learn.</p>
-          <p class="method-hub-link">Prefer to preview the vocabulary first? Browse the <a href="hsk1-words/index.html">complete HSK 1 word list</a> with tone-coloured pinyin and meanings.</p>
-        </div>
-        <div class="steps-grid">
-          <article class="step reveal">
-            <div class="n">1</div>
-            <h3>Read the origin, build a story</h3>
-            <p>Open the character in the app and read its origin and the curiosity calmly. Then try to tie the origin and the curiosity to the shape of the character, or build a little story that helps you connect them.</p>
-          </article>
-          <article class="step reveal">
-            <div class="n">2</div>
-            <h3>Trace it and say it out loud</h3>
-            <p>Tap the button to see the stroke order, and the audio button to hear how it's pronounced. Then write it while you repeat the sound out loud.</p>
-          </article>
-          <article class="step reveal">
-            <div class="n">3</div>
-            <h3>Write the pinyin, paying attention to the tone</h3>
-            <p>Next to the character, write the pinyin (its phonetic transcription), putting special emphasis on the tone, because learning the tone from the start makes it much easier to communicate out loud later on.</p>
-          </article>
-          <article class="step reveal">
-            <div class="n">4</div>
-            <h3>Add the translation</h3>
-            <p>Write the translation next to the pinyin, so the character, its sound and its meaning all sit together on the same line.</p>
-          </article>
-          <article class="step reveal">
-            <div class="n">5</div>
-            <h3>Use it in a sentence</h3>
-            <p>Underneath, build a sentence using this word. It's a good idea to also reuse words you've already learned, to practise combining them and so you don't forget them.</p>
-          </article>
-          <article class="step reveal">
-            <div class="n">6</div>
-            <h3>Test yourself in the app</h3>
-            <p>Whenever you want to check what you really remember, come back and review in the app. That is where everything stays fresh.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+<section class="llano" id="faq"><div class="ancho col"><h2>Questions</h2><div style="width:100%;display:grid;justify-items:center"><div class="faq"><details open><summary>Do I need to know any Chinese?</summary><p>No. You start with the tones and your first words, and each lesson builds on what you’ve already seen.</p></details><details><summary>Is it a subscription?</summary><p><span data-si-mes>Only if you want it to be. You can pay once and have the full app forever, or pay month by month and cancel whenever you like.</span><span data-no-mes hidden>No. You pay once and have the full app forever.</span></p></details><details><summary>What languages is it in?</summary><p>Twelve: English, Spanish, Catalan, French, German, Italian, Portuguese, Russian, Arabic, Japanese, Korean and Vietnamese.</p></details><details><summary>Do I need an internet connection?</summary><p>No. The lessons and the audio work offline.</p></details></div></div></div></section>
 
-    <!-- PRICING -->
-    <section id="pricing" class="pricing pricing-soft">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow"><span class="han">价格</span> Pricing</span>
-          <h2 class="section-title">Free to download, unlock everything when you want</h2>
-          <p>The app is free and includes a limited selection of radicals, vocabulary and phrases so you can try it. If you want access to all the content and the extra features, choose one of these options.</p>
-        </div>
-        <div class="price-grid">
-          <article class="price-card reveal">
-            <h3>Free</h3>
-            <div class="price"><span data-price="free">$0</span> <small>/ forever</small></div>
-            <p class="sub">The free version</p>
-            <ul>
-              <li><i class="fa-solid fa-check" aria-hidden="true"></i> A limited selection of radicals</li>
-              <li><i class="fa-solid fa-check" aria-hidden="true"></i> A limited selection of HSK1 words</li>
-              <li><i class="fa-solid fa-check" aria-hidden="true"></i> A limited selection of practice phrases</li>
-            </ul>
-            <!-- Placeholder link: replace with store URL -->
-            <a href="#download" class="btn btn-ghost">Download free</a>
-          </article>
-          <article class="price-card featured reveal">
-            <span class="badge">Best value</span>
-            <h3>Permanent access</h3>
-            <div class="price"><span data-price="life">$4.99</span> <small>/ one-time</small></div>
-            <p class="sub">One single payment, and the app is yours.</p>
-            <ul>
-              <li><i class="fa-solid fa-check" aria-hidden="true"></i> All 90 radicals &amp; 150 HSK1 words</li>
-              <li><i class="fa-solid fa-check" aria-hidden="true"></i> All 150 practice phrases</li>
-              <li><i class="fa-solid fa-check" aria-hidden="true"></i> AI answer checking that accepts synonyms</li>
-              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Lifetime access &amp; updates, no subscription</li>
-            </ul>
-            <!-- Placeholder link: replace with purchase / store URL -->
-            <a href="#download" class="btn btn-primary">Get the app</a>
-          </article>
-          <article class="price-card reveal">
-            <h3>Monthly</h3>
-            <div class="price"><span data-price="month">$2.99</span> <small>/ month</small></div>
-            <p class="sub">Pay monthly in the app, cancel anytime.</p>
-            <ul>
-              <li><i class="fa-solid fa-check" aria-hidden="true"></i> All 90 radicals &amp; 150 HSK1 words</li>
-              <li><i class="fa-solid fa-check" aria-hidden="true"></i> All 150 practice phrases</li>
-              <li><i class="fa-solid fa-check" aria-hidden="true"></i> AI answer checking that accepts synonyms</li>
-              <li><i class="fa-solid fa-check" aria-hidden="true"></i> Cancel anytime</li>
-            </ul>
-            <!-- Placeholder link: replace with subscription / store URL -->
-            <a href="#download" class="btn btn-ghost">Get the app</a>
-          </article>
-        </div>
-        <p class="price-note">The exact price in your local currency is always shown in the store before you buy.</p>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section id="faq" class="faq faq-cream">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow"><span class="han">问答</span> FAQ</span>
-          <h2 class="section-title">Frequently asked questions</h2>
-          <p>Everything you want to know before you start.</p>
-        </div>
-        <div class="faq-list">
-          <div class="faq-item reveal">
-            <button class="faq-q" aria-expanded="false">Is the app really free? <i class="fa-solid fa-plus" aria-hidden="true"></i></button>
-            <div class="faq-a"><p>Yes. HSK 1 Lan is free, with a limited selection of radicals, words and phrases so you can try it. To access all the content (all 90 radicals, the 150 HSK1 words and the 150 phrases), you can choose between a one-time <span data-price="life">$4.99</span> purchase or a <span data-price="month">$2.99</span>/month subscription, right from the app.</p></div>
-          </div>
-          <div class="faq-item reveal">
-            <button class="faq-q" aria-expanded="false">What level do I need to start? <i class="fa-solid fa-plus" aria-hidden="true"></i></button>
-            <div class="faq-a"><p>None at all. HSK 1 Lan is designed for absolute beginners. We start from the very first radicals and characters and guide you all the way to the HSK1, the first official Chinese exam (汉语水平考试).</p></div>
-          </div>
-          <div class="faq-item reveal">
-            <button class="faq-q" aria-expanded="false">Does the app include audio? <i class="fa-solid fa-plus" aria-hidden="true"></i></button>
-            <div class="faq-a"><p>Yes. Every word and phrase includes audio pronunciation with adjustable speed, so you can train your listening right alongside reading and writing.</p></div>
-          </div>
-          <div class="faq-item reveal">
-            <button class="faq-q" aria-expanded="false">How are answers checked? <i class="fa-solid fa-plus" aria-hidden="true"></i></button>
-            <div class="faq-a"><p>With smart checking: it accepts synonyms, word order and small typos, and an AI judges your answer by its meaning, not by exact spelling. So if you got the idea right, it counts as correct.</p></div>
-          </div>
-          <div class="faq-item reveal">
-            <button class="faq-q" aria-expanded="false">Can I cancel anytime? <i class="fa-solid fa-plus" aria-hidden="true"></i></button>
-            <div class="faq-a"><p>Yes. The monthly plan can be cancelled at any moment from your app store account. And if you prefer not to have a subscription, a one-time <span data-price="life">$4.99</span> purchase gives you permanent access and the app is yours forever.</p></div>
-          </div>
-          <div class="faq-item reveal">
-            <button class="faq-q" aria-expanded="false">In how many languages is the app available? <i class="fa-solid fa-plus" aria-hidden="true"></i></button>
-            <div class="faq-a"><p>Eleven: Arabic, Catalan, German, English, Spanish, French, Italian, Japanese, Korean, Portuguese and Vietnamese. Learning from a language you already know makes everything clearer and faster.</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- STORES / DOWNLOAD -->
-    <section id="download" class="stores stores-warm">
-      <div class="wrap">
-        <span class="eyebrow"><span class="han">下载</span> Download</span>
-        <h2 class="section-title">Get HSK 1 Lan on your phone</h2>
-        <p>Available now on the App Store and Google Play. Start learning Chinese wherever you are.</p>
-        <div class="store-btns">
-          <a href="https://apps.apple.com/app/id6787200061" class="store-btn" aria-label="Download on the App Store">
-            <i class="fa-brands fa-apple" aria-hidden="true"></i>
-            <span><small>Download on the</small><b>App Store</b></span>
-          </a>
-          <a href="https://play.google.com/store/apps/details?id=com.hsklan.hsk1" class="store-btn" aria-label="Get it on Google Play">
-            <i class="fa-brands fa-google-play" aria-hidden="true"></i>
-            <span><small>Get it on</small><b>Google Play</b></span>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- FOOTER -->
-  <footer id="contact">
-    <div class="wrap">
-      <div class="foot-grid">
-        <div>
-          <div class="logo" aria-label="HSK 1 Lan">
-            <span class="orchid" aria-hidden="true">
-              <img src="assets/logo-ondark.png" alt="" width="34" height="34" />
-            </span>
-            <span class="label" style="color:#fff">HSK 1 <b style="color:var(--red)">Lan</b></span>
-          </div>
-          <p class="about">Learn Chinese and pass the HSK1 in a single app: radicals, vocabulary, phrases and smart practice.</p>
-          <div class="foot-social">
-            <a href="https://www.instagram.com/hsklanapp/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a href="https://x.com/HSKLanApp" target="_blank" rel="noopener" aria-label="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>
-            <a href="https://www.youtube.com/@HSKLan1" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-            <a href="https://www.tiktok.com/@hsklanapp" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-          </div>
-        </div>
-        <div>
-          <h4>Product</h4>
-          <ul>
-            <li><a href="#features">About the app</a></li>
-            <li><a href="hsk1-words/index.html">HSK1 vocabulary</a></li>
-            <li><a href="#pricing">Pricing</a></li>
-            <li><a href="#download">Download</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Company</h4>
-          <ul>
-            <li><a href="#faq">FAQ</a></li>
-            <li><a href="#download">Download</a></li>
-            <li><a href="mailto:hsklaninfo@gmail.com">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Legal</h4>
-          <ul>
-            <li><a href="/privacy.html">Privacy Policy</a></li>
-            <li><a href="/terms.html">Terms of Use</a></li>
-            <li><a href="/privacy.html#cookies">Cookies</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="foot-bottom">
-        <span>© <span id="year"></span> HSK 1 Lan. All rights reserved.</span>
-        <span>Support: <a href="mailto:hsklaninfo@gmail.com" style="color:#fff">hsklaninfo@gmail.com</a></span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="assets/pricing.js" defer></script>
-  <script defer src="assets/analytics.js"></script>
-  <script src="assets/app.js"></script>
+<section class="valle" id="download" aria-label="Download the app"><div class="esc"><picture><source media="(max-width:760px)" srcset="/assets/home/valle_m_a.svg"><img class="mueve" data-p="0.05" src="/assets/home/valle_a.svg" alt=""></picture><picture><source media="(max-width:760px)" srcset="/assets/home/valle_m_b.svg"><img class="mueve" data-p="0.025" src="/assets/home/valle_b.svg" alt=""></picture><div class="en grulla" style="--x:760;--y:150;--s:120;--d:80s;--e:-33s;--mx:200;--my:120;--ms:50"><svg class="" viewBox="-30 -30 60 60" aria-hidden="true"><g class="ala b"><path d="M-3 0C-6 -7.0200000000000005 -10.92 -14.82 -20.28 -15.600000000000001C-15.600000000000001 -10.14 -9.36 -3.12 4 1Z" fill="#FFFDF9"/><path d="M-20.28 -15.600000000000001C-15.600000000000001 -10.14 -10.92 -4.68 -6 -1" stroke="#3E3530" stroke-width="2.2" fill="none" stroke-linecap="round"/></g><ellipse rx="9" ry="3.25" fill="#FFFDF9"/><path d="M-8 1L-22 4M-8 2L-21 6" stroke="#3E3530" stroke-width=".9"/><path d="M7-1Q13-3 19-4" stroke="#3E3530" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="19.6" cy="-4.4" r="1.9" fill="#FFFDF9"/><circle cx="19.6" cy="-5.6" r="1" fill="#D9483B"/><path d="M21-4.2L26-3.4" stroke="#7A6A5C"/><g class="ala"><path d="M-3 0C-6 -9 -14 -19 -26 -20C-20 -13 -12 -4 4 1Z" fill="#FFFDF9"/><path d="M-26 -20C-20 -13 -14 -6 -6 -1" stroke="#3E3530" stroke-width="2.2" fill="none" stroke-linecap="round"/></g></svg></div><div class="en grulla" style="--x:700;--y:205;--s:84;--d:80s;--e:-31.4s;--mx:170;--my:150;--ms:38"><svg class="" viewBox="-30 -30 60 60" aria-hidden="true"><g class="ala b"><path d="M-3 0C-6 -7.0200000000000005 -10.92 -14.82 -20.28 -15.600000000000001C-15.600000000000001 -10.14 -9.36 -3.12 4 1Z" fill="#FFFDF9"/><path d="M-20.28 -15.600000000000001C-15.600000000000001 -10.14 -10.92 -4.68 -6 -1" stroke="#3E3530" stroke-width="2.2" fill="none" stroke-linecap="round"/></g><ellipse rx="9" ry="3.25" fill="#FFFDF9"/><path d="M-8 1L-22 4M-8 2L-21 6" stroke="#3E3530" stroke-width=".9"/><path d="M7-1Q13-3 19-4" stroke="#3E3530" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="19.6" cy="-4.4" r="1.9" fill="#FFFDF9"/><circle cx="19.6" cy="-5.6" r="1" fill="#D9483B"/><path d="M21-4.2L26-3.4" stroke="#7A6A5C"/><g class="ala"><path d="M-3 0C-6 -9 -14 -19 -26 -20C-20 -13 -12 -4 4 1Z" fill="#FFFDF9"/><path d="M-26 -20C-20 -13 -14 -6 -6 -1" stroke="#3E3530" stroke-width="2.2" fill="none" stroke-linecap="round"/></g></svg></div></div><img class="nube" src="/assets/home/nube.svg" alt="" style="--w:230px;--y:24%;--d:280s;--e:-120s;--o:0.9"><img class="nube" src="/assets/home/nube.svg" alt="" style="--w:150px;--y:36%;--d:210s;--e:-30s;--o:0.8"><div class="esc"><picture><source media="(max-width:760px)" srcset="/assets/home/valle_m_c.svg"><img class="mueve" data-p="0" src="/assets/home/valle_c.svg" alt=""></picture><i class="en brillo" style="--x:420;--y:548;--s:80;--d:3.1s;--mx:60;--my:352"></i><i class="en brillo" style="--x:720;--y:540;--s:110;--d:4.2s;--mx:190;--my:340"></i><i class="en brillo" style="--x:1010;--y:524;--s:90;--d:3.6s;--mx:250;--my:328"></i><i class="en brillo" style="--x:1280;--y:486;--s:60;--d:2.9s;--mx:330;--my:306"></i><i class="en luzp" style="--x:1130;--y:575;--mx:300;--my:470"></i><i class="en wp" style="--x:1130;--y:676;--mx:300;--my:524"></i></div><div class="esc" style="z-index:3"><img class="en puerta" style="--x:1130;--y:404;--pw:396;--mx:300;--my:379;--mpw:211.5" src="/assets/home/puerta.svg" alt=""></div><div class="ancho"><div class="txt"><div class="bajar"><div class="tiendas"><a href="https://apps.apple.com/app/id6787200061" aria-label="Download on the App Store"><svg class="ic" viewBox="0 0 384 512" style="width:0.750em" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Download on the</small>App Store</span></a><a href="https://play.google.com/store/apps/details?id=com.hsklan.hsk1" aria-label="Get it on Google Play"><svg class="ic" viewBox="0 0 512 512" style="width:1.000em" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg><span><small>Get it on</small>Google Play</span></a></div><div class="qr"><img src="/assets/home/qr.svg" alt="QR code to open hsklan.com on your phone" width="84" height="84"><span>Scan it with<br>your phone</span></div></div></div></div></section>
+</main>
+<footer id="contact"><div><a class="marca" href="#home" aria-label="HSK 1 Lan, home"><i class="flor claro2"></i>HSK 1 Lan</a><nav><a href="/hsk1-words/">HSK 1 vocabulary</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="mailto:hsklaninfo@gmail.com">hsklaninfo@gmail.com</a></nav><nav class="redes"><a target="_blank" rel="noopener" href="https://www.instagram.com/hsklanapp/" aria-label="Instagram"><svg class="ic" viewBox="0 0 448 512" style="width:0.875em" aria-hidden="true"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a><a target="_blank" rel="noopener" href="https://www.tiktok.com/@hsklanapp" aria-label="TikTok"><svg class="ic" viewBox="0 0 448 512" style="width:0.875em" aria-hidden="true"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg></a><a target="_blank" rel="noopener" href="https://www.youtube.com/@HSKLan1" aria-label="YouTube"><svg class="ic" viewBox="0 0 576 512" style="width:1.125em" aria-hidden="true"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg></a><a target="_blank" rel="noopener" href="https://x.com/HSKLanApp" aria-label="X"><svg class="ic" viewBox="0 0 512 512" style="width:1.000em" aria-hidden="true"><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/></svg></a></nav></div></footer>
+<!-- Iconos: Font Awesome Free 6.5.1, CC BY 4.0, https://fontawesome.com/license/free -->
+<script src="/assets/pricing.js?v=1" defer></script>
+<script src="/assets/home.js?v=1" defer></script>
+<script src="/assets/analytics.js" defer></script>
 </body>
 </html>
